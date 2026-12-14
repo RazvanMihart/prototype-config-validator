@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: pytest -v
+      - name: Validate valid example configurations
+        run: |
+          python -m validator examples/configs/proto_001_petrol_fr.yaml \
+                              examples/configs/proto_002_ev_no.yaml \
+                              examples/configs/proto_004_hybrid_tr.yaml
+      - name: Build report for all examples
+        if: always()
+        run: python -m validator examples/configs --format markdown -o report.md || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-report-py${{ matrix.python-version }}
+          path: report.md
