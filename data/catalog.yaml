@@ -1,0 +1,100 @@
+# Reference catalog used to validate prototype build configurations.
+# All part numbers, codes and values are fictional and for demonstration only.
+
+engines:
+  E15T:
+    fuel: petrol
+    power_kw: 103
+    emission_norms: [EURO6E, EURO7]
+    mass_kg: 118
+  E13H:
+    fuel: hybrid
+    power_kw: 116
+    emission_norms: [EURO6E, EURO7]
+    mass_kg: 142
+  D15:
+    fuel: diesel
+    power_kw: 85
+    emission_norms: [EURO6E]
+    mass_kg: 131
+  EV60:
+    fuel: electric
+    power_kw: 160
+    emission_norms: [ZERO]
+    mass_kg: 395   # includes HV battery pack
+
+gearboxes:
+  MT6:
+    type: manual
+    max_torque_nm: 260
+    mass_kg: 42
+    compatible_engines: [E15T, D15]
+  DCT7:
+    type: dual_clutch
+    max_torque_nm: 300
+    mass_kg: 71
+    compatible_engines: [E15T]
+  MHT4:
+    type: multimode_hybrid
+    max_torque_nm: 205
+    mass_kg: 64
+    compatible_engines: [E13H]
+  R1:
+    type: single_speed_reducer
+    max_torque_nm: 300
+    mass_kg: 28
+    compatible_engines: [EV60]
+
+markets:
+  FR:
+    allowed_emission_norms: [EURO6E, EURO7, ZERO]
+    allowed_fuels: [petrol, hybrid, diesel, electric]
+    mandatory_options: [ECALL, ISA]
+  DE:
+    allowed_emission_norms: [EURO6E, EURO7, ZERO]
+    allowed_fuels: [petrol, hybrid, diesel, electric]
+    mandatory_options: [ECALL, ISA]
+  NO:
+    allowed_emission_norms: [ZERO]
+    allowed_fuels: [electric]
+    mandatory_options: [ECALL, ISA, HEATPUMP]
+  TR:
+    allowed_emission_norms: [EURO6E, EURO7]
+    allowed_fuels: [petrol, hybrid, diesel]
+    mandatory_options: [ECALL]
+
+# Minimum ECU software versions required per engine family.
+ecu_min_versions:
+  ECM:
+    E15T: "4.2.0"
+    E13H: "5.0.1"
+    D15: "3.8.4"
+  BMS:
+    EV60: "2.3.0"
+    E13H: "1.9.2"
+  BCM:
+    "*": "7.1.0"
+  ADAS:
+    "*": "3.0.0"
+
+# Option codes: mass, dependencies (requires) and incompatibilities (conflicts).
+options:
+  ECALL:      { mass_kg: 0.4 }
+  ISA:        { mass_kg: 0.0, requires: [FCAM] }
+  FCAM:       { mass_kg: 0.6 }
+  RADAR:      { mass_kg: 0.9 }
+  ACC:        { mass_kg: 0.0, requires: [RADAR, FCAM] }
+  LKA:        { mass_kg: 0.0, requires: [FCAM] }
+  PANOROOF:   { mass_kg: 24.0, conflicts: [ROOFRAILS_HD] }
+  ROOFRAILS:  { mass_kg: 6.5 }
+  ROOFRAILS_HD: { mass_kg: 11.0, conflicts: [PANOROOF] }
+  TOWBAR:     { mass_kg: 18.0, requires: [COOLING_HD], not_for_fuels: [electric] }
+  COOLING_HD: { mass_kg: 4.5 }
+  HEATPUMP:   { mass_kg: 9.0, only_for_fuels: [electric, hybrid] }
+  WHEELS_18:  { mass_kg: 6.0, conflicts: [WHEELS_19] }
+  WHEELS_19:  { mass_kg: 9.5, conflicts: [WHEELS_18] }
+  SEATS_HEAT: { mass_kg: 1.2 }
+
+vehicle:
+  base_mass_kg: 1080      # body in white + trim, without powertrain and options
+  max_gross_mass_kg: 1650 # homologation limit for the prototype test fleet
