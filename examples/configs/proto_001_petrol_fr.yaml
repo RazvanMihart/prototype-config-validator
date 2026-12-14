@@ -1,0 +1,20 @@
+# Petrol prototype for endurance testing, French market
+proto_id: PX-001
+project: PX
+market: FR
+engine: E15T
+gearbox: DCT7
+ecus:
+  ECM: "4.3.1"
+  BCM: "7.2.0"
+  ADAS: "3.1.0"
+options:
+  - ECALL
+  - ISA
+  - FCAM
+  - RADAR
+  - ACC
+  - LKA
+  - WHEELS_18
+  - SEATS_HEAT
+test_payload_kg: 150

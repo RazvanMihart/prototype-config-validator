@@ -1,0 +1,18 @@
+# Deliberately broken configuration: shows what the validator catches
+proto_id: PX-003
+project: PX
+market: NO
+engine: D15
+gearbox: DCT7
+ecus:
+  ECM: "3.7.9"
+  BCM: "7.0.9"
+  TCU: "1.0.0"
+options:
+  - ECALL
+  - ISA
+  - PANOROOF
+  - ROOFRAILS_HD
+  - TOWBAR
+  - WHEELS_19
+  - WHEELS_19

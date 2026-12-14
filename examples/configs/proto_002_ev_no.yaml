@@ -1,0 +1,16 @@
+# Electric prototype for cold-climate testing, Norwegian market
+proto_id: PX-002
+project: PX
+market: NO
+engine: EV60
+gearbox: R1
+ecus:
+  BMS: "2.4.0"
+  BCM: "7.1.0"
+options:
+  - ECALL
+  - ISA
+  - FCAM
+  - HEATPUMP
+  - WHEELS_18
+test_payload_kg: 100

@@ -1,0 +1,19 @@
+# Hybrid prototype with towing equipment and full test payload, Turkish market
+proto_id: PX-004
+project: PX
+market: TR
+engine: E13H
+gearbox: MHT4
+ecus:
+  ECM: "5.0.1"
+  BMS: "1.9.2"
+  BCM: "7.3.0"
+options:
+  - ECALL
+  - TOWBAR
+  - COOLING_HD
+  - PANOROOF
+  - ROOFRAILS
+  - WHEELS_19
+  - HEATPUMP
+test_payload_kg: 160
